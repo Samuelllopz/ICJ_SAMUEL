@@ -58,7 +58,6 @@ const Footer: React.FC = () => {
             <li><Link to="/encargados">Encargados de Multimedia</Link></li>
             <li><Link to="/programacion">Programación & Turnos</Link></li>
             <li><Link to="/alabanzas">Repertorio de Alabanzas</Link></li>
-            <li><Link to="/galeria">Galería de Servicios</Link></li>
             <li><Link to="/acerca-de">Acerca de Nosotros</Link></li>
           </ul>
         </div>

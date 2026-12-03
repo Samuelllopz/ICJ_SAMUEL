@@ -95,10 +95,6 @@ const Navbar: React.FC = () => {
               Alabanzas
             </NavLink>
 
-            <NavLink to="/galeria" onClick={handleNavClick} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-              Galería
-            </NavLink>
-
             <NavLink to="/consejos" onClick={handleNavClick} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
               Consejos
             </NavLink>

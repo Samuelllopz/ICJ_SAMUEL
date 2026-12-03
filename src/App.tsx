@@ -12,7 +12,6 @@ import FotosYLuces from './pages/areas/FotosYLuces';
 import Transmision from './pages/areas/Transmision';
 import Proyeccion from './pages/areas/Proyeccion';
 import Alabanzas from './pages/Alabanzas';
-import GaleriaServicios from './pages/GaleriaServicios';
 import Consejos from './pages/Consejos';
 import Recursos from './pages/Recursos';
 import Contacto from './pages/Contacto';
@@ -41,9 +40,6 @@ function App() {
 
             {/* Nuevo apartado de Alabanzas */}
             <Route path="/alabanzas" element={<Alabanzas />} />
-
-            {/* Galería con carga y separación por fechas */}
-            <Route path="/galeria" element={<GaleriaServicios />} />
 
             <Route path="/consejos" element={<Consejos />} />
             <Route path="/recursos" element={<Recursos />} />

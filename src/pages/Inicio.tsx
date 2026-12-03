@@ -13,7 +13,6 @@ const quickLinks = [
   { to: '/programacion', icon: '📅', title: 'Programación', desc: 'Revisa el calendario de actividades y turnos.' },
   { to: '/areas/camara', icon: '🎥', title: 'Áreas de Multimedia', desc: 'Cámara, Fotos y Luces, Transmisión y Proyección.' },
   { to: '/alabanzas', icon: '🎵', title: 'Alabanzas', desc: 'Banco de letras y notas para proyección.' },
-  { to: '/galeria', icon: '🖼️', title: 'Galería de Fotos', desc: 'Carga y organiza paquetes de fotos por fecha.' },
   { to: '/consejos', icon: '💡', title: 'Consejos', desc: 'Tips técnicos y espirituales para el servicio.' },
 ];
 
@@ -42,7 +41,6 @@ const Inicio: React.FC = () => {
           <div className="hero-actions">
             <Link to="/encargados" className="btn-primary">Conocer el equipo</Link>
             <Link to="/areas/camara" className="btn-outline">Ver áreas</Link>
-            <Link to="/galeria" className="btn-outline">Ver fotos</Link>
           </div>
         </div>
         <div className="hero-visual">
