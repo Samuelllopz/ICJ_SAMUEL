@@ -1,5 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import {
+  Clapperboard,
+  Users,
+  CalendarDays,
+  Video,
+  Music,
+  Lightbulb,
+  Cross,
+  Target,
+  Handshake,
+  BookOpen,
+  Church,
+  ArrowRight,
+} from 'lucide-react';
 import './Inicio.css';
 
 const stats = [
@@ -9,18 +23,18 @@ const stats = [
 ];
 
 const quickLinks = [
-  { to: '/encargados', icon: '👥', title: 'Encargados', desc: 'Conoce al equipo detrás del ministerio.' },
-  { to: '/programacion', icon: '📅', title: 'Programación', desc: 'Revisa el calendario de actividades y turnos.' },
-  { to: '/areas/camara', icon: '🎥', title: 'Áreas de Multimedia', desc: 'Cámara, Fotos y Luces, Transmisión y Proyección.' },
-  { to: '/alabanzas', icon: '🎵', title: 'Alabanzas', desc: 'Banco de letras y notas para proyección.' },
-  { to: '/consejos', icon: '💡', title: 'Consejos', desc: 'Tips técnicos y espirituales para el servicio.' },
+  { to: '/encargados', icon: <Users />, title: 'Encargados', desc: 'Conoce al equipo detrás del ministerio.' },
+  { to: '/programacion', icon: <CalendarDays />, title: 'Programación', desc: 'Revisa el calendario de actividades y turnos.' },
+  { to: '/areas/camara', icon: <Video />, title: 'Áreas de Multimedia', desc: 'Cámara, Fotos y Luces, Transmisión y Proyección.' },
+  { to: '/alabanzas', icon: <Music />, title: 'Alabanzas', desc: 'Banco de letras y notas para proyección.' },
+  { to: '/consejos', icon: <Lightbulb />, title: 'Consejos', desc: 'Tips técnicos y espirituales para el servicio.' },
 ];
 
 const valores = [
-  { icon: '✝️', titulo: 'Fe', desc: 'Todo lo que hacemos nace de nuestra profunda fe y agradecimiento a Dios.' },
-  { icon: '🎯', titulo: 'Excelencia', desc: 'Cuidamos cada detalle técnico para ofrecer lo mejor al Señor en cada servicio.' },
-  { icon: '🤝', titulo: 'Trabajo en equipo', desc: 'Músicos, técnicos y predicadores sincronizados en una sola visión.' },
-  { icon: '📖', titulo: 'Integridad', desc: 'Servimos con humildad, orden y compromiso ministerial dentro y fuera del templo.' },
+  { icon: <Cross />, titulo: 'Fe', desc: 'Todo lo que hacemos nace de nuestra profunda fe y agradecimiento a Dios.' },
+  { icon: <Target />, titulo: 'Excelencia', desc: 'Cuidamos cada detalle técnico para ofrecer lo mejor al Señor en cada servicio.' },
+  { icon: <Handshake />, titulo: 'Trabajo en equipo', desc: 'Músicos, técnicos y predicadores sincronizados en una sola visión.' },
+  { icon: <BookOpen />, titulo: 'Integridad', desc: 'Servimos con humildad, orden y compromiso ministerial dentro y fuera del templo.' },
 ];
 
 const Inicio: React.FC = () => {
@@ -44,7 +58,9 @@ const Inicio: React.FC = () => {
           </div>
         </div>
         <div className="hero-visual">
-          <div className="hero-badge-big">🎬</div>
+          <div className="hero-badge-big" style={{ color: 'var(--accent)' }}>
+            <Clapperboard size={136} strokeWidth={1.4} />
+          </div>
         </div>
       </section>
 
@@ -69,7 +85,7 @@ const Inicio: React.FC = () => {
               <div className="card-icon">{link.icon}</div>
               <h3>{link.title}</h3>
               <p>{link.desc}</p>
-              <span className="card-arrow">→</span>
+              <span className="card-arrow"><ArrowRight size={18} /></span>
             </Link>
           ))}
         </div>
@@ -109,7 +125,9 @@ const Inicio: React.FC = () => {
 
             <div className="acerca-visual-col">
               <div className="acerca-art-badge">
-                <span className="art-icon">🏛️</span>
+                <span className="art-icon" style={{ color: 'var(--accent)', display: 'inline-flex' }}>
+                  <Church size={48} strokeWidth={1.6} />
+                </span>
                 <div className="art-label">
                   <strong>ICJ Santa Ana</strong>
                   <p>Adoración • Palabra • Comunidad</p>

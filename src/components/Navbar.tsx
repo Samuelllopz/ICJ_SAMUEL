@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
+import { Clapperboard, ChevronDown, Star, User, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { areasList } from './AreaSubNav';
@@ -17,15 +18,25 @@ const Navbar: React.FC = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  // Cerrar el menú desplegable al hacer clic fuera
+  // Cerrar el menú desplegable al hacer clic fuera o presionar Escape
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setAreasOpen(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setAreasOpen(false);
+        setMenuOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleNavClick = () => {
@@ -46,8 +57,9 @@ const Navbar: React.FC = () => {
           <button
             className="navbar-brand"
             onClick={() => { navigate('/'); handleNavClick(); }}
+            type="button"
           >
-            <span className="brand-icon">🎬</span>
+            <Clapperboard size={22} className="brand-icon" style={{ color: 'var(--accent)' }} />
             <span className="brand-text">
               ICJ <span className="brand-accent">Multimedia</span>
             </span>
@@ -73,9 +85,11 @@ const Navbar: React.FC = () => {
                 className={`nav-link dropdown-trigger ${areasOpen ? 'active' : ''}`}
                 onClick={() => setAreasOpen(prev => !prev)}
                 type="button"
+                aria-expanded={areasOpen}
+                aria-haspopup="true"
               >
                 Áreas Multimedia
-                <span className={`chevron ${areasOpen ? 'up' : ''}`}>▾</span>
+                <ChevronDown size={14} className={`chevron ${areasOpen ? 'up' : ''}`} />
               </button>
               <div className={`dropdown-menu ${areasOpen ? 'show' : ''}`}>
                 {areasList.map(area => (
@@ -85,7 +99,8 @@ const Navbar: React.FC = () => {
                     onClick={handleNavClick}
                     className={({ isActive }) => isActive ? 'dropdown-item active' : 'dropdown-item'}
                   >
-                    {area.label}
+                    {area.icon}
+                    <span>{area.label}</span>
                   </NavLink>
                 ))}
               </div>
@@ -111,13 +126,13 @@ const Navbar: React.FC = () => {
               Acerca de
             </NavLink>
 
-            {/* Botón de Login o perfil de usuario dentro del menú */}
+            {/* Botón de Login o perfil de usuario dentro del menú móvil */}
             <button
               type="button"
               className="nav-link login-btn"
               onClick={handleOpenLogin}
             >
-              {isAdmin ? '⭐ Admin (Modificar)' : `👤 ${user?.name || 'Usuario'} (Navegar)`}
+              {isAdmin ? <><Star size={15} /> Admin (Modificar)</> : <><User size={15} /> {user?.name || 'Usuario'} (Navegar)</>}
             </button>
           </nav>
 
@@ -130,7 +145,7 @@ const Navbar: React.FC = () => {
               onClick={handleOpenLogin}
               title={`Sesión activa: ${user?.name || (isAdmin ? 'Administrador' : 'Usuario')}. Clic para cambiar modo.`}
             >
-              <span className="auth-icon">{isAdmin ? '⭐' : '👤'}</span>
+              <span className="auth-icon">{isAdmin ? <Star size={15} /> : <User size={15} />}</span>
               <span className="auth-role-text">{isAdmin ? 'Admin' : 'Usuario'}</span>
             </button>
 
@@ -139,8 +154,9 @@ const Navbar: React.FC = () => {
               onClick={toggleTheme}
               type="button"
               title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+              aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
             >
-              {theme === 'dark' ? '☀️' : '🌙'}
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
               <span className="theme-label">
                 {theme === 'dark' ? 'Modo Claro' : 'Modo Oscuro'}
               </span>
@@ -150,6 +166,7 @@ const Navbar: React.FC = () => {
               className={`hamburger ${menuOpen ? 'open' : ''}`}
               onClick={() => setMenuOpen(prev => !prev)}
               aria-label="Menú principal"
+              aria-expanded={menuOpen}
               type="button"
             >
               <span /><span /><span />

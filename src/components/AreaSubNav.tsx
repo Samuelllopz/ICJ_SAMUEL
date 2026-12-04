@@ -1,12 +1,13 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import { Camera, Lightbulb, Radio, Monitor } from 'lucide-react';
 import './AreaSubNav.css';
 
 export const areasList = [
-  { to: '/areas/camara', label: '📷 Cámara' },
-  { to: '/areas/fotos-y-luces', label: '💡 Fotos y Luces' },
-  { to: '/areas/transmision', label: '📡 Transmisión' },
-  { to: '/areas/proyeccion', label: '🖥️ Proyección' },
+  { to: '/areas/camara', label: 'Cámara', icon: <Camera size={16} /> },
+  { to: '/areas/fotos-y-luces', label: 'Fotos y Luces', icon: <Lightbulb size={16} /> },
+  { to: '/areas/transmision', label: 'Transmisión', icon: <Radio size={16} /> },
+  { to: '/areas/proyeccion', label: 'Proyección', icon: <Monitor size={16} /> },
 ];
 
 const AreaSubNav: React.FC = () => {
@@ -21,7 +22,8 @@ const AreaSubNav: React.FC = () => {
               isActive ? 'area-subnav-link active' : 'area-subnav-link'
             }
           >
-            {area.label}
+            {area.icon}
+            <span>{area.label}</span>
           </NavLink>
         ))}
       </div>

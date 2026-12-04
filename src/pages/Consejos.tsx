@@ -1,9 +1,10 @@
 import React from 'react';
+import { Camera, Radio, Image, Lightbulb, Wrench, Check } from 'lucide-react';
 
 const consejos = [
   {
     categoria: 'Cámara',
-    icon: '📷',
+    icon: <Camera />,
     items: [
       'Llega 30 minutos antes para verificar el equipo.',
       'Mantén la cámara estable; usa el trípode siempre que sea posible.',
@@ -13,7 +14,7 @@ const consejos = [
   },
   {
     categoria: 'Transmisión',
-    icon: '📡',
+    icon: <Radio />,
     items: [
       'Revisa la conexión a internet antes del servicio.',
       'Ten un plan B: grabación local en caso de falla de streaming.',
@@ -23,7 +24,7 @@ const consejos = [
   },
   {
     categoria: 'Fotografía',
-    icon: '📸',
+    icon: <Image />,
     items: [
       'Usa modo continuo para momentos dinámicos de adoración.',
       'La luz natural de las ventanas puede ser tu mejor aliada.',
@@ -33,7 +34,7 @@ const consejos = [
   },
   {
     categoria: 'Iluminación',
-    icon: '💡',
+    icon: <Lightbulb />,
     items: [
       'Configura las luces durante el ensayo, no en el servicio.',
       'Evita contraluz fuerte detrás del predicador.',
@@ -43,7 +44,7 @@ const consejos = [
   },
   {
     categoria: 'General',
-    icon: '🛠️',
+    icon: <Wrench />,
     items: [
       'Lleva un kit de herramientas básicas (cables, adaptadores, baterías).',
       'Documenta cualquier falla de equipo para reportarla.',
@@ -72,7 +73,9 @@ const Consejos: React.FC = () => {
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10, marginTop: 8 }}>
                 {cat.items.map((item, j) => (
                   <li key={j} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-                    <span style={{ color: 'var(--accent)', flexShrink: 0, marginTop: 2 }}>✓</span>
+                    <span style={{ color: 'var(--accent)', flexShrink: 0, marginTop: 2, display: 'inline-flex' }}>
+                      <Check size={16} />
+                    </span>
                     {item}
                   </li>
                 ))}

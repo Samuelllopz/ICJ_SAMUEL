@@ -53,10 +53,13 @@
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   flex: 1;
   justify-content: center;
-  flex-wrap: wrap;
+}
+
+.login-btn {
+  display: none;
 }
 
 .nav-link {
@@ -128,7 +131,9 @@
 }
 
 .dropdown-item {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 10px 14px;
   border-radius: 6px;
   font-size: 0.875rem;
@@ -253,14 +258,23 @@
 }
 
 /* ===== Responsive ===== */
-@media (max-width: 1024px) {
+@media (max-width: 1220px) {
+  .nav-link {
+    padding: 6px 8px;
+    font-size: 0.82rem;
+  }
+
   .theme-label {
     display: none;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .hamburger {
+    display: flex;
+  }
+
+  .login-btn {
     display: flex;
   }
 

@@ -1,11 +1,12 @@
 import React from 'react';
+import { Clapperboard, Cross, Target, Handshake, BookOpen } from 'lucide-react';
 import './AcercaDe.css';
 
 const valores = [
-  { icon: '✝️', titulo: 'Fe', desc: 'Todo lo que hacemos nace de nuestra fe en Dios.' },
-  { icon: '🎯', titulo: 'Excelencia', desc: 'Servimos con lo mejor de nuestras capacidades.' },
-  { icon: '🤝', titulo: 'Trabajo en equipo', desc: 'Juntos logramos más para el reino de Dios.' },
-  { icon: '📖', titulo: 'Integridad', desc: 'Honramos a Dios en cada aspecto de nuestro servicio.' },
+  { icon: <Cross />, titulo: 'Fe', desc: 'Todo lo que hacemos nace de nuestra fe en Dios.' },
+  { icon: <Target />, titulo: 'Excelencia', desc: 'Servimos con lo mejor de nuestras capacidades.' },
+  { icon: <Handshake />, titulo: 'Trabajo en equipo', desc: 'Juntos logramos más para el reino de Dios.' },
+  { icon: <BookOpen />, titulo: 'Integridad', desc: 'Honramos a Dios en cada aspecto de nuestro servicio.' },
 ];
 
 const AcercaDe: React.FC = () => {
@@ -36,7 +37,9 @@ const AcercaDe: React.FC = () => {
             </p>
           </div>
           <div className="acerca-visual">
-            <div className="about-badge">🎬</div>
+            <div className="about-badge" style={{ color: 'var(--accent)' }}>
+              <Clapperboard size={112} strokeWidth={1.4} />
+            </div>
           </div>
         </div>
 
