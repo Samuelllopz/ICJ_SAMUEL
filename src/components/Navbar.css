@@ -263,10 +263,6 @@
     padding: 6px 8px;
     font-size: 0.82rem;
   }
-
-  .theme-label {
-    display: none;
-  }
 }
 
 @media (max-width: 1024px) {
@@ -339,6 +335,10 @@
 @media (max-width: 520px) {
   .brand-text {
     font-size: 1rem;
+  }
+
+  .theme-label {
+    display: none;
   }
 
   .navbar-controls {

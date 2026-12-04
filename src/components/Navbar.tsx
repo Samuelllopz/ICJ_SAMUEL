@@ -1,19 +1,15 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Clapperboard, ChevronDown, Star, User, Sun, Moon } from 'lucide-react';
+import { Clapperboard, ChevronDown, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import { useAuth } from '../context/AuthContext';
 import { areasList } from './AreaSubNav';
-import LoginModal from './LoginModal';
 import './Navbar.css';
 
 const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
-  const { user, isAdmin } = useAuth();
 
   const [areasOpen, setAreasOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -44,14 +40,8 @@ const Navbar: React.FC = () => {
     setAreasOpen(false);
   };
 
-  const handleOpenLogin = () => {
-    handleNavClick();
-    setIsLoginModalOpen(true);
-  };
-
   return (
-    <>
-      <header className="navbar">
+    <header className="navbar">
         <div className="navbar-inner">
           {/* Logo */}
           <button
@@ -125,30 +115,10 @@ const Navbar: React.FC = () => {
             <NavLink to="/acerca-de" onClick={handleNavClick} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
               Acerca de
             </NavLink>
-
-            {/* Botón de Login o perfil de usuario dentro del menú móvil */}
-            <button
-              type="button"
-              className="nav-link login-btn"
-              onClick={handleOpenLogin}
-            >
-              {isAdmin ? <><Star size={15} /> Admin (Modificar)</> : <><User size={15} /> {user?.name || 'Usuario'} (Navegar)</>}
-            </button>
           </nav>
 
           {/* Controles del lado derecho */}
           <div className="navbar-controls">
-            {/* Pill de acceso rápido con indicador de rol */}
-            <button
-              type="button"
-              className={`auth-btn-pill ${isAdmin ? 'admin' : 'user'}`}
-              onClick={handleOpenLogin}
-              title={`Sesión activa: ${user?.name || (isAdmin ? 'Administrador' : 'Usuario')}. Clic para cambiar modo.`}
-            >
-              <span className="auth-icon">{isAdmin ? <Star size={15} /> : <User size={15} />}</span>
-              <span className="auth-role-text">{isAdmin ? 'Admin' : 'Usuario'}</span>
-            </button>
-
             <button
               className="theme-toggle"
               onClick={toggleTheme}
@@ -174,13 +144,6 @@ const Navbar: React.FC = () => {
           </div>
         </div>
       </header>
-
-      {/* Renderizado explícito pasando la propiedad isOpen requerida */}
-      <LoginModal
-        isOpen={isLoginModalOpen}
-        onClose={() => setIsLoginModalOpen(false)}
-      />
-    </>
   );
 };
 
