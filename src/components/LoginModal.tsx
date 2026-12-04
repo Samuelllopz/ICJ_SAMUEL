@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Lock, X, Star, User } from 'lucide-react';
 import { useAuth, type UserRole } from '../context/AuthContext';
 import './LoginModal.css';
 
@@ -14,6 +15,15 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
   const [errorMsg, setErrorMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -27,7 +37,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
         setPassword('');
         onClose();
       } else {
-        setErrorMsg('Credenciales incorrectas. Usa admin / icjadmin2026 para modificar o usuario / icj2026 para navegar.');
+        setErrorMsg('Credenciales incorrectas. Verifica tu usuario y contraseña.');
       }
     } catch {
       setErrorMsg('Error al conectar con el servicio de autenticación.');
@@ -43,16 +53,31 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="login-modal-overlay" onClick={onClose}>
-      <div className="login-modal-card" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="login-modal-card"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="login-modal-title"
+      >
         <div className="login-modal-header">
           <div className="login-badge-header">
-            <span className="login-icon">🔐</span>
+            <span className="login-icon" style={{ color: 'var(--accent)', display: 'inline-flex' }}>
+              <Lock size={22} />
+            </span>
             <div>
-              <h3>Acceso al Sistema</h3>
+              <h3 id="login-modal-title">Acceso al Sistema</h3>
               <p>Ministerio Multimedia • ICJ Santa Ana</p>
             </div>
           </div>
-          <button type="button" className="login-close-btn" onClick={onClose}>✕</button>
+          <button
+            type="button"
+            className="login-close-btn"
+            onClick={onClose}
+            aria-label="Cerrar ventana"
+          >
+            <X size={18} />
+          </button>
         </div>
 
         {/* Estado actual de la sesión */}
@@ -61,48 +86,49 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             <span className="session-label">Modo activo:</span>
             <strong>{user?.name || 'Visitante'}</strong>
           </div>
-          <span className={`role-pill ${isAdmin ? 'admin' : 'user'}`}>
-            {isAdmin ? '⭐ Administrador (Modificar)' : '👤 Usuario Normal (Solo Navegar)'}
+          <span
+            className={`role-pill ${isAdmin ? 'admin' : 'user'}`}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+          >
+            {isAdmin ? <><Star size={14} /> Administrador (Modificar)</> : <><User size={14} /> Usuario Normal (Solo Navegar)</>}
           </span>
         </div>
 
-        {/* Botones de selección directa de perfil */}
+        {/* Descripción de roles */}
         <div className="roles-explanation-box">
           <div className="role-exp-item">
-            <strong>👤 Modo Usuario (Solo Navegar):</strong>
-            <p>Navega libremente, consulta la programación, visualiza y descarga fotos de servicios, descarga repertorio de alabanzas.</p>
+            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <User size={14} /> Modo Usuario (Solo Navegar):
+            </strong>
+            <p>Navega libremente, consulta la programación, encargados y el repertorio de alabanzas.</p>
           </div>
           <div className="role-exp-item">
-            <strong>⭐ Modo Administrador (Modificar):</strong>
-            <p>Sube y gestiona fotos de servicios, sube o reemplaza archivos Excel de programación, agrega y modifica alabanzas.</p>
+            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Star size={14} /> Modo Administrador (Modificar):
+            </strong>
+            <p>Sube o reemplaza archivos Excel de programación, gestiona encargados y modifica alabanzas.</p>
           </div>
         </div>
 
-        {/* Botones rápidos de selección de los 2 logins */}
+        {/* Acceso rápido solo para modo visitante */}
         <div className="quick-access-section">
-          <span className="quick-divider-text">Elige tu modo de acceso directo</span>
           <div className="quick-buttons-row">
-            <button
-              type="button"
-              className="btn-quick-role admin"
-              onClick={() => handleQuickLogin('admin')}
-            >
-              ⭐ Entrar como Administrador (Modificar)
-            </button>
             <button
               type="button"
               className="btn-quick-role user"
               onClick={() => handleQuickLogin('user')}
+              style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
             >
-              👤 Entrar como Usuario (Solo Navegar)
+              <User size={16} />
+              Continuar como Usuario (Solo Navegar)
             </button>
           </div>
         </div>
 
-        {/* Formulario opcional con credenciales o correo de Supabase */}
+        {/* Formulario de acceso para Administrador o cuenta registrada */}
         <form onSubmit={handleSubmit} className="login-form">
           <div style={{ textAlign: 'center', margin: '14px 0 8px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-            O ingresa con usuario o correo:
+            Acceso Administrador (requiere contraseña):
           </div>
 
           {errorMsg && <div className="login-error-alert">{errorMsg}</div>}
@@ -112,7 +138,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             <input
               type="text"
               required
-              placeholder="admin / usuario / correo"
+              placeholder="Usuario o correo"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
             />
@@ -135,12 +161,6 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
             </button>
           </div>
         </form>
-
-        <div className="credentials-hint">
-          <p><strong>Claves de acceso rápido:</strong></p>
-          <p>• Administrador: <code>admin</code> / <code>icjadmin2026</code></p>
-          <p>• Usuario Normal: <code>usuario</code> / <code>icj2026</code></p>
-        </div>
 
         {isAdmin && (
           <div style={{ marginTop: 14, textAlign: 'center' }}>
