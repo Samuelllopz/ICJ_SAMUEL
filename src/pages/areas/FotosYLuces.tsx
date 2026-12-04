@@ -1,12 +1,13 @@
 import React from 'react';
+import { Lightbulb, Camera, Palette, FolderOpen, Sun, Sparkles, Aperture } from 'lucide-react';
 import AreaSubNav from '../../components/AreaSubNav';
 
 const FotosYLuces: React.FC = () => {
   const responsabilidades = [
-    { icon: '📸', title: 'Fotografía de servicios', desc: 'Captura de imágenes de alta calidad durante los servicios y eventos especiales.' },
-    { icon: '💡', title: 'Iluminación', desc: 'Configuración y control de luces para ambientar el templo adecuadamente.' },
-    { icon: '🎨', title: 'Edición fotográfica', desc: 'Retoque y edición de fotos para publicación en redes y materiales.' },
-    { icon: '📂', title: 'Archivo de imágenes', desc: 'Organización y almacenamiento del registro fotográfico del ministerio.' },
+    { icon: <Camera />, title: 'Fotografía de servicios', desc: 'Captura de imágenes de alta calidad durante los servicios y eventos especiales.' },
+    { icon: <Lightbulb />, title: 'Iluminación', desc: 'Configuración y control de luces para ambientar el templo adecuadamente.' },
+    { icon: <Palette />, title: 'Edición fotográfica', desc: 'Retoque y edición de fotos para publicación en redes y materiales.' },
+    { icon: <FolderOpen />, title: 'Archivo de imágenes', desc: 'Organización y almacenamiento del registro fotográfico del ministerio.' },
   ];
 
   return (
@@ -14,7 +15,10 @@ const FotosYLuces: React.FC = () => {
       <AreaSubNav />
       <div className="page-hero">
         <div className="badge">Área de Multimedia</div>
-        <h1>💡 <span>Fotos y Luces</span></h1>
+        <h1 style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
+          <Lightbulb size={36} style={{ color: 'var(--accent)' }} />
+          <span>Fotos y Luces</span>
+        </h1>
         <p>Iluminamos el ambiente y capturamos los momentos más significativos de cada servicio.</p>
       </div>
 
@@ -36,17 +40,17 @@ const FotosYLuces: React.FC = () => {
           <div className="accent-divider" />
           <div className="card-grid">
             <div className="card">
-              <div className="card-icon">🔦</div>
+              <div className="card-icon"><Sun /></div>
               <h3>Luces LED</h3>
               <p>Paneles LED ajustables para iluminación del escenario.</p>
             </div>
             <div className="card">
-              <div className="card-icon">🎭</div>
+              <div className="card-icon"><Sparkles /></div>
               <h3>Luces de Color</h3>
               <p>Luces de ambiente para eventos especiales y adoración.</p>
             </div>
             <div className="card">
-              <div className="card-icon">📷</div>
+              <div className="card-icon"><Aperture /></div>
               <h3>Cámara Fotográfica</h3>
               <p>DSLR/Mirrorless de alta resolución para fotografía profesional.</p>
             </div>

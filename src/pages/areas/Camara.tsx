@@ -1,12 +1,13 @@
 import React from 'react';
+import { Camera, Video, RefreshCw, Film, Wrench, Aperture, Focus } from 'lucide-react';
 import AreaSubNav from '../../components/AreaSubNav';
 
 const Camara: React.FC = () => {
   const responsabilidades = [
-    { icon: '🎥', title: 'Captura de video', desc: 'Grabación de todos los servicios y eventos especiales con equipos profesionales.' },
-    { icon: '🔄', title: 'Ángulos y planos', desc: 'Manejo de diferentes tipos de planos para enriquecer la experiencia visual.' },
-    { icon: '🎞️', title: 'Edición de video', desc: 'Post-producción de los videos para redes sociales y archivos.' },
-    { icon: '🧹', title: 'Mantenimiento', desc: 'Cuidado y limpieza del equipo de cámara.' },
+    { icon: <Video />, title: 'Captura de video', desc: 'Grabación de todos los servicios y eventos especiales con equipos profesionales.' },
+    { icon: <RefreshCw />, title: 'Ángulos y planos', desc: 'Manejo de diferentes tipos de planos para enriquecer la experiencia visual.' },
+    { icon: <Film />, title: 'Edición de video', desc: 'Post-producción de los videos para redes sociales y archivos.' },
+    { icon: <Wrench />, title: 'Mantenimiento', desc: 'Cuidado y limpieza del equipo de cámara.' },
   ];
 
   return (
@@ -14,7 +15,10 @@ const Camara: React.FC = () => {
       <AreaSubNav />
       <div className="page-hero">
         <div className="badge">Área de Multimedia</div>
-        <h1>📷 <span>Cámara</span></h1>
+        <h1 style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
+          <Camera size={36} style={{ color: 'var(--accent)' }} />
+          <span>Cámara</span>
+        </h1>
         <p>El área de cámara se encarga de capturar cada momento de los servicios con calidad y dedicación.</p>
       </div>
 
@@ -36,17 +40,17 @@ const Camara: React.FC = () => {
           <div className="accent-divider" />
           <div className="card-grid">
             <div className="card">
-              <div className="card-icon">📹</div>
+              <div className="card-icon"><Video /></div>
               <h3>Cámara Principal</h3>
               <p>Cámara de video HD para captura principal del servicio.</p>
             </div>
             <div className="card">
-              <div className="card-icon">🎦</div>
+              <div className="card-icon"><Aperture /></div>
               <h3>Cámara Secundaria</h3>
               <p>Cámara de apoyo para tomas complementarias.</p>
             </div>
             <div className="card">
-              <div className="card-icon">🔭</div>
+              <div className="card-icon"><Focus /></div>
               <h3>Trípode Profesional</h3>
               <p>Soporte estable para captura fluida y profesional.</p>
             </div>
