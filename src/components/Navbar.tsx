@@ -1,15 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Clapperboard, ChevronDown, Sun, Moon } from 'lucide-react';
+import { Clapperboard, ChevronDown, Star, User, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
 import { areasList } from './AreaSubNav';
+import LoginModal from './LoginModal';
 import './Navbar.css';
 
 const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
+  const { user, isAdmin } = useAuth();
 
   const [areasOpen, setAreasOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -40,8 +44,14 @@ const Navbar: React.FC = () => {
     setAreasOpen(false);
   };
 
+  const handleOpenLogin = () => {
+    handleNavClick();
+    setIsLoginModalOpen(true);
+  };
+
   return (
-    <header className="navbar">
+    <>
+      <header className="navbar">
         <div className="navbar-inner">
           {/* Logo */}
           <button
@@ -119,6 +129,18 @@ const Navbar: React.FC = () => {
 
           {/* Controles del lado derecho */}
           <div className="navbar-controls">
+            {/* Único botón de acceso / rol */}
+            <button
+              type="button"
+              className={`auth-btn-pill ${isAdmin ? 'admin' : 'user'}`}
+              onClick={handleOpenLogin}
+              title={`Sesión activa: ${user?.name || (isAdmin ? 'Administrador' : 'Usuario')}. Clic para cambiar modo.`}
+              aria-label={`Sesión activa: ${isAdmin ? 'Admin' : 'Usuario'}. Clic para cambiar modo.`}
+            >
+              <span className="auth-icon">{isAdmin ? <Star size={15} /> : <User size={15} />}</span>
+              <span className="auth-role-text">{isAdmin ? 'Admin' : 'Usuario'}</span>
+            </button>
+
             <button
               className="theme-toggle"
               onClick={toggleTheme}
@@ -144,6 +166,12 @@ const Navbar: React.FC = () => {
           </div>
         </div>
       </header>
+
+      <LoginModal
+        isOpen={isLoginModalOpen}
+        onClose={() => setIsLoginModalOpen(false)}
+      />
+    </>
   );
 };
 
