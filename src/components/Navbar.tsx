@@ -7,6 +7,8 @@ import { areasList } from './AreaSubNav';
 import LoginModal from './LoginModal';
 import './Navbar.css';
 
+const ALABANZAS_EXTERNAL_URL = import.meta.env.VITE_ALABANZAS_URL as string | undefined;
+
 const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
   const { user, isAdmin } = useAuth();
@@ -106,9 +108,19 @@ const Navbar: React.FC = () => {
               </div>
             </div>
 
-            <NavLink to="/alabanzas" onClick={handleNavClick} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-              Alabanzas
-            </NavLink>
+            {ALABANZAS_EXTERNAL_URL ? (
+              <a
+                href={ALABANZAS_EXTERNAL_URL}
+                onClick={handleNavClick}
+                className="nav-link"
+              >
+                Alabanzas
+              </a>
+            ) : (
+              <NavLink to="/alabanzas" onClick={handleNavClick} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                Alabanzas
+              </NavLink>
+            )}
 
             <NavLink to="/consejos" onClick={handleNavClick} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
               Consejos
