@@ -13,6 +13,7 @@ const Camara = lazy(() => import('./pages/areas/Camara'));
 const FotosYLuces = lazy(() => import('./pages/areas/FotosYLuces'));
 const Transmision = lazy(() => import('./pages/areas/Transmision'));
 const Proyeccion = lazy(() => import('./pages/areas/Proyeccion'));
+const ChecklistPreServicio = lazy(() => import('./pages/ChecklistPreServicio'));
 const Alabanzas = lazy(() => import('./pages/Alabanzas'));
 const Consejos = lazy(() => import('./pages/Consejos'));
 const Recursos = lazy(() => import('./pages/Recursos'));
@@ -53,6 +54,7 @@ function App() {
               <Route path="/areas/fotos-y-luces" element={<FotosYLuces />} />
               <Route path="/areas/transmision" element={<Transmision />} />
               <Route path="/areas/proyeccion" element={<Proyeccion />} />
+              <Route path="/areas/checklist" element={<ChecklistPreServicio />} />
 
               {/* Redirección para compatibilidad previa */}
               <Route path="/areas/transmision-y-proyeccion" element={<Navigate to="/areas/transmision" replace />} />
