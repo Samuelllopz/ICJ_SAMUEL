@@ -95,10 +95,34 @@ button {
   border-radius: 3px;
 }
 
+/* ===== Page & Card Animations ===== */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* ===== Layout ===== */
 .page-wrapper {
   padding-top: var(--navbar-height);
   min-height: 100vh;
+  animation: pageEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .container {
@@ -151,13 +175,25 @@ button {
   border: 1px solid var(--divider);
   border-radius: var(--radius);
   padding: 28px;
-  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    background-color var(--transition),
+    border-color var(--transition);
+  animation: cardFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.card-grid .card:nth-child(2) { animation-delay: 0.05s; }
+.card-grid .card:nth-child(3) { animation-delay: 0.1s; }
+.card-grid .card:nth-child(4) { animation-delay: 0.15s; }
+.card-grid .card:nth-child(5) { animation-delay: 0.2s; }
+.card-grid .card:nth-child(6) { animation-delay: 0.25s; }
+
 .card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
   box-shadow: var(--shadow);
   background: var(--bg-card-hover);
+  border-color: rgba(240, 165, 0, 0.45);
 }
 
 .card-icon {
@@ -167,6 +203,11 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .card-icon {
+  transform: scale(1.1) translateY(-2px);
 }
 
 .card-icon svg {
@@ -253,5 +294,13 @@ button {
 
   .section {
     padding: 40px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-wrapper,
+  .card {
+    animation: none;
+    transition: none;
   }
 }
