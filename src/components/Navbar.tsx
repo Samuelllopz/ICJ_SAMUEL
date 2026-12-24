@@ -4,10 +4,9 @@ import { Clapperboard, ChevronDown, Star, User, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { areasList } from './AreaSubNav';
+import { ALABANZAS_SITE_URL } from '../config/sites';
 import LoginModal from './LoginModal';
 import './Navbar.css';
-
-const ALABANZAS_EXTERNAL_URL = import.meta.env.VITE_ALABANZAS_URL as string | undefined;
 
 const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
@@ -108,19 +107,14 @@ const Navbar: React.FC = () => {
               </div>
             </div>
 
-            {ALABANZAS_EXTERNAL_URL ? (
-              <a
-                href={ALABANZAS_EXTERNAL_URL}
-                onClick={handleNavClick}
-                className="nav-link"
-              >
-                Alabanzas
-              </a>
-            ) : (
-              <NavLink to="/alabanzas" onClick={handleNavClick} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-                Alabanzas
-              </NavLink>
-            )}
+            <a
+              href={ALABANZAS_SITE_URL}
+              onClick={handleNavClick}
+              className="nav-link"
+              title="Ir al Libro de Alabanzas ICJ"
+            >
+              Alabanzas
+            </a>
 
             <NavLink to="/consejos" onClick={handleNavClick} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
               Consejos
