@@ -119,6 +119,10 @@
   color: #111111;
 }
 
+[data-theme="light"] .manual-tab-btn.active {
+  color: #ffffff;
+}
+
 .manual-modules-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -332,6 +336,10 @@
 
 .doc-btn-primary:hover {
   background: var(--accent-hover);
+}
+
+[data-theme="light"] .doc-btn-primary {
+  color: #ffffff;
 }
 
 .doc-btn-secondary {

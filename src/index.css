@@ -1,44 +1,44 @@
-/* ===== CSS Variables - Dark Mode (Default) ===== */
+/* ===== CSS Variables - Dark Mode ("Cabina Elegante") ===== */
 :root {
-  --bg-primary: #0d0d0d;
-  --bg-secondary: #1a1a1a;
-  --bg-card: #222222;
-  --bg-card-hover: #2a2a2a;
-  --navbar-bg: #111111;
-  --navbar-border: #2a2a2a;
-  --text-primary: #ffffff;
-  --text-secondary: #b0b0b0;
-  --text-muted: #969696;
-  --accent: #f0a500;
-  --accent-hover: #ffc93c;
-  --accent-dim: rgba(240, 165, 0, 0.15);
-  --dropdown-bg: #1a1a1a;
-  --dropdown-border: #333333;
-  --divider: #2a2a2a;
-  --shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  --bg-primary: #0f1218;
+  --bg-secondary: #151a24;
+  --bg-card: #171c26;
+  --bg-card-hover: #1e2533;
+  --navbar-bg: #11151e;
+  --navbar-border: #232b3a;
+  --text-primary: #f3f4f6;
+  --text-secondary: #b6c0ce;
+  --text-muted: #9ca3af;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-dim: rgba(245, 158, 11, 0.15);
+  --dropdown-bg: #171c26;
+  --dropdown-border: #283244;
+  --divider: #232b3a;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
   --transition: 0.25s ease;
-  --radius: 10px;
+  --radius: 12px;
   --navbar-height: 70px;
 }
 
-/* ===== Light Mode ===== */
+/* ===== Light Mode ("Editorial Ministerial") ===== */
 [data-theme="light"] {
-  --bg-primary: #f4f4f4;
+  --bg-primary: #f8f7f4;
   --bg-secondary: #ffffff;
   --bg-card: #ffffff;
-  --bg-card-hover: #f0f0f0;
+  --bg-card-hover: #f3f4f6;
   --navbar-bg: #ffffff;
-  --navbar-border: #e0e0e0;
-  --text-primary: #111111;
-  --text-secondary: #444444;
-  --text-muted: #666666;
-  --accent: #c47700;
-  --accent-hover: #e08800;
-  --accent-dim: rgba(196, 119, 0, 0.1);
+  --navbar-border: #e5e7eb;
+  --text-primary: #18212f;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --accent: #1e3a8a;
+  --accent-hover: #1d4ed8;
+  --accent-dim: rgba(30, 58, 138, 0.1);
   --dropdown-bg: #ffffff;
-  --dropdown-border: #e0e0e0;
-  --divider: #e0e0e0;
-  --shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  --dropdown-border: #e5e7eb;
+  --divider: #e5e7eb;
+  --shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
 }
 
 /* ===== Reset & Base ===== */
