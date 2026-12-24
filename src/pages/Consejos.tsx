@@ -14,6 +14,8 @@ import {
   FileText,
   Cast,
   Share2,
+  Download,
+  ExternalLink,
 } from 'lucide-react';
 import './Consejos.css';
 
@@ -368,6 +370,100 @@ const Consejos: React.FC = () => {
               </div>
             </div>
           )}
+        </div>
+
+        <div className="accent-divider" />
+
+        {/* Documentos Descargables y Guías Oficiales */}
+        <div className="docs-section">
+          <div className="docs-header">
+            <h2>Documentos y Manuales Descargables</h2>
+            <p>
+              Abre los manuales listos para imprimir/guardar en PDF o consulta la documentación oficial en línea.
+            </p>
+          </div>
+
+          <div className="docs-grid">
+            <div className="doc-card">
+              <div className="doc-card-head">
+                <div className="module-badge-icon">
+                  <BookOpen size={18} />
+                </div>
+                <div>
+                  <h3>Manual ProPresenter 7 (ICJ)</h3>
+                  <span>Biblias, Playlists, .TXT, Stage Display y NDI</span>
+                </div>
+              </div>
+              <div className="doc-actions">
+                <a
+                  href="/docs/Manual_ProPresenter_7_ICJ.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="doc-btn-primary"
+                >
+                  <FileText size={15} />
+                  <span>Abrir / Imprimir PDF</span>
+                </a>
+                <a
+                  href="/docs/Manual_ProPresenter_7_ICJ.html"
+                  download="Manual_ProPresenter_7_ICJ.html"
+                  className="doc-btn-secondary"
+                >
+                  <Download size={15} />
+                  <span>Descargar</span>
+                </a>
+                <a
+                  href="https://support.renewedvision.com/hc/en-us/categories/360002854694-ProPresenter-7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="doc-btn-link"
+                >
+                  <ExternalLink size={14} />
+                  <span>Guía Oficial Renewed Vision</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="doc-card">
+              <div className="doc-card-head">
+                <div className="module-badge-icon">
+                  <Cast size={18} />
+                </div>
+                <div>
+                  <h3>Manual vMix (ICJ)</h3>
+                  <span>Entradas NDI, Audio, Overlays y Facebook + YouTube</span>
+                </div>
+              </div>
+              <div className="doc-actions">
+                <a
+                  href="/docs/Manual_vMix_ICJ.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="doc-btn-primary"
+                >
+                  <FileText size={15} />
+                  <span>Abrir / Imprimir PDF</span>
+                </a>
+                <a
+                  href="/docs/Manual_vMix_ICJ.html"
+                  download="Manual_vMix_ICJ.html"
+                  className="doc-btn-secondary"
+                >
+                  <Download size={15} />
+                  <span>Descargar</span>
+                </a>
+                <a
+                  href="https://www.vmix.com/help27/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="doc-btn-link"
+                >
+                  <ExternalLink size={14} />
+                  <span>Guía Oficial vMix</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="accent-divider" />

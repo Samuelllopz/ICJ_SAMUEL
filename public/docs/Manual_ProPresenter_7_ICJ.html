@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manual de ProPresenter 7 — ICJ Ministerio Multimedia</title>
+    <style>
+      :root {
+        --ink: #18212f;
+        --muted: #4b5563;
+        --accent: #1d4ed8;
+        --border: #e5e7eb;
+        --bg: #f8fafc;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.65;
+        padding: 32px 20px;
+      }
+      .doc-container {
+        max-width: 860px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 40px 44px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      }
+      .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid var(--border);
+        margin-bottom: 28px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(29, 78, 216, 0.1);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+      .subtitle { color: var(--muted); font-size: 15px; margin-top: 4px; }
+      .btn-print {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .btn-print:hover { background: #1e40af; }
+      section { margin-bottom: 28px; }
+      h2 {
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+      }
+      p { margin-bottom: 10px; color: var(--muted); font-size: 15px; }
+      ol, ul { padding-left: 22px; margin-bottom: 10px; }
+      li { margin-bottom: 7px; font-size: 15px; color: var(--ink); }
+      .tip-box {
+        background: #eff6ff;
+        border-left: 4px solid var(--accent);
+        padding: 12px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      footer {
+        margin-top: 32px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+      }
+      @media print {
+        body { background: #ffffff; padding: 0; }
+        .doc-container { border: none; box-shadow: none; padding: 0; }
+        .btn-print { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="doc-container">
+      <div class="top-bar">
+        <div>
+          <span class="badge">IGLESIA CRISTIANA JOSUÉ • MULTIMEDIA</span>
+          <h1>Manual de Operación: ProPresenter 7</h1>
+          <p class="subtitle">Guía práctica de proyección, citas bíblicas, importación de alabanzas y salida NDI</p>
+        </div>
+        <button class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+
+      <section>
+        <h2>1. ¿Por qué usamos ProPresenter 7?</h2>
+        <p>
+          ProPresenter 7 está diseñado específicamente para iglesias: separa las capas de fondo, texto,
+          anuncios y monitor de escenario, y permite buscar y proyectar citas bíblicas en vivo sin
+          interrumpir la transmisión ni cambiar de programa.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Biblioteca y Listas de Reproducción (Playlists)</h2>
+        <ol>
+          <li>En el panel izquierdo, crea o selecciona la <strong>Playlist</strong> del servicio (ej. <em>Domingo Mañana</em>).</li>
+          <li>Organiza el orden con encabezados (<em>Headers</em>): Bienvenida, Alabanzas, Ofrendas, Prédica, Despedida.</li>
+          <li>Arrastra las alabanzas desde la <strong>Biblioteca (Library)</strong> hacia la Playlist siguiendo la lista de los músicos.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3. Módulo de Biblias (Anexo a Citas Bíblicas)</h2>
+        <ol>
+          <li>Haz clic en el ícono de <strong>Biblia</strong> en la barra superior o ve a <strong>View &gt; Bibles</strong>.</li>
+          <li>Elige la traducción instalada (ej. <em>RVR1960</em>) en el panel izquierdo.</li>
+          <li>Escribe la referencia exacta (ej. <code>Juan 3:16</code> o <code>Salmos 23:1-4</code>) o palabras clave y presiona <strong>Enter</strong>.</li>
+          <li>En <strong>Options</strong>, activa <em>Break on New Verse</em> para proyectar un versículo por diapositiva.</li>
+          <li>Aplica un <strong>Theme</strong> con cajas separadas para <em>Verse</em> (texto) y <em>Reference</em> (cita).</li>
+        </ol>
+        <div class="tip-box">
+          <strong>Consejo en vivo:</strong> Puedes presionar el botón <strong>+</strong> junto a la traducción para mostrar dos versiones bíblicas paralelas si el predicador lo solicita.
+        </div>
+      </section>
+
+      <section>
+        <h2>4. Importar Alabanzas (.TXT) desde Libro de Alabanzas</h2>
+        <ol>
+          <li>En el sitio <strong>Libro de Alabanzas ICJ</strong>, haz clic en <strong>Exportar .TXT para ProPresenter</strong>. El archivo ya viene en MAYÚSCULAS y separado por 1 línea en blanco por estrofa.</li>
+          <li>En ProPresenter 7 ve a <strong>File &gt; Import &gt; File...</strong> y selecciona el archivo <code>.txt</code>.</li>
+          <li>Elige la Biblioteca de destino y confirma que cada bloque quede en una diapositiva.</li>
+          <li>Si una estrofa quedó muy larga, usa <strong>Reflow</strong> para dividirla en 2 a 4 líneas fáciles de leer.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>5. Stage Display (Monitor de Confianza)</h2>
+        <ol>
+          <li>Ve a <strong>Screens &gt; Edit Stage Layouts</strong> para crear o editar un diseño (ej. <em>Alabanza</em> o <em>Prédica</em>).</li>
+          <li>Con el botón <strong>+</strong> agrega: <em>Current Slide (Text Only)</em>, <em>Next Slide</em> y <em>Clock / Timer</em>.</li>
+          <li>En <strong>Screens &gt; Configure Screens</strong>, asigna ese Stage Layout a la pantalla de escenario.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>6. Capas, Limpieza (Clear) y Salida NDI a vMix</h2>
+        <ul>
+          <li><strong>Clear Text:</strong> borra únicamente la letra o versículo dejando el fondo animado activo.</li>
+          <li><strong>Clear All:</strong> limpia todas las capas al terminar un bloque completo del servicio.</li>
+          <li><strong>Salida NDI:</strong> en <strong>Screens &gt; Configure Screens</strong>, agrega una pantalla NDI con fondo transparente (<em>Alpha Key</em>) para que <strong>vMix</strong> reciba citas bíblicas y letras limpias en tiempo real.</li>
+        </ul>
+      </section>
+
+      <footer>
+        Documento generado para el equipo de ICJ Ministerio Multimedia • Documentación oficial: support.renewedvision.com
+      </footer>
+    </div>
+  </body>
+</html>
