@@ -24,8 +24,24 @@ const ALBUMS_KEY = 'icj-gallery-albums';
 const albumImgsKey = (id: string) => `icj-imgs-${id}`;
 const imgDataKey  = (id: string) => `icj-img-${id}`;
 
+const SUPPORTED_IMAGE_TYPES = new Set([
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+]);
+const SUPPORTED_IMAGE_EXT = /\.(jpe?g|png|webp|gif)$/i;
+
+export function isSupportedImageFile(file: File): boolean {
+  if (file.type && SUPPORTED_IMAGE_TYPES.has(file.type.toLowerCase())) {
+    return true;
+  }
+  return SUPPORTED_IMAGE_EXT.test(file.name);
+}
+
 // ── Compress image via Canvas ────────────────────────────────
-export async function compressImage(file: File, maxPx = 1200, quality = 0.78): Promise<string> {
+export async function compressImage(file: File, maxPx = 1080, quality = 0.72): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = reject;
@@ -110,6 +126,10 @@ export async function addImagesToAlbum(
   for (let i = 0; i < files.length; i++) {
     const file = files[i];
     onProgress?.(i, files.length);
+    if (!isSupportedImageFile(file)) {
+      failed++;
+      continue;
+    }
     try {
       const dataUrl = await compressImage(file);
       const id = `img-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -117,6 +137,8 @@ export async function addImagesToAlbum(
       metas.push({ id, name: file.name, addedAt: Date.now() });
       added++;
     } catch { failed++; }
+    // Ceder el hilo principal para evitar que se trabe el navegador con carpetas grandes
+    await new Promise((r) => setTimeout(r, 0));
   }
 
   safeSet(albumImgsKey(albumId), metas);
@@ -234,8 +256,13 @@ export async function addImagesToAlbumAsync(
     const file = files[i];
     onProgress?.(i, files.length);
 
+    if (!isSupportedImageFile(file)) {
+      failed++;
+      continue;
+    }
+
     try {
-      const dataUrl = await compressImage(file, 1200, 0.78);
+      const dataUrl = await compressImage(file, 1080, 0.72);
       if (!firstDataUrl) firstDataUrl = dataUrl;
       const imgId = `img-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
@@ -266,6 +293,8 @@ export async function addImagesToAlbumAsync(
       console.error('Error procesando imagen:', err);
       failed++;
     }
+    // Ceder el hilo principal entre fotos para evitar congelamiento
+    await new Promise((r) => setTimeout(r, 0));
   }
 
   safeSet(albumImgsKey(albumId), metas);

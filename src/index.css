@@ -1,5 +1,6 @@
 /* ===== CSS Variables - Dark Mode ("Cabina Elegante") ===== */
 :root {
+  color-scheme: light dark;
   --bg-primary: #0f1218;
   --bg-secondary: #151a24;
   --bg-card: #171c26;
@@ -23,6 +24,7 @@
 
 /* ===== Light Mode ("Editorial Ministerial") ===== */
 [data-theme="light"] {
+  color-scheme: light;
   --bg-primary: #f8f7f4;
   --bg-secondary: #ffffff;
   --bg-card: #ffffff;
@@ -85,15 +87,25 @@ button {
 }
 
 /* ===== Scrollbar ===== */
-::-webkit-scrollbar {
-  width: 6px;
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--bg-secondary);
 }
-::-webkit-scrollbar-track {
-  background: var(--bg-secondary);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: 3px;
+
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 3px;
+  }
 }
 
 /* ===== Page & Card Animations ===== */

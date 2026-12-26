@@ -134,9 +134,14 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
           {errorMsg && <div className="login-error-alert">{errorMsg}</div>}
 
           <div className="form-group">
-            <label>Usuario o Correo</label>
+            <label htmlFor="login-username">Usuario o Correo</label>
             <input
+              id="login-username"
+              name="username"
               type="text"
+              autoComplete="username"
+              spellCheck={false}
+              autoCapitalize="none"
               required
               placeholder="Usuario o correo"
               value={username}
@@ -145,9 +150,12 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
           </div>
 
           <div className="form-group">
-            <label>Contraseña</label>
+            <label htmlFor="login-password">Contraseña</label>
             <input
+              id="login-password"
+              name="password"
               type="password"
+              autoComplete="current-password"
               required
               placeholder="••••••••"
               value={password}
