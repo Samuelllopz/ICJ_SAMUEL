@@ -23,6 +23,7 @@ export interface GalleryImage extends ImageMeta {
 const ALBUMS_KEY = 'icj-gallery-albums';
 const albumImgsKey = (id: string) => `icj-imgs-${id}`;
 const imgDataKey  = (id: string) => `icj-img-${id}`;
+const GALLERY_BUCKET = 'galeria-servicios';
 
 const SUPPORTED_IMAGE_TYPES = new Set([
   'image/jpeg',
@@ -209,6 +210,14 @@ export async function deleteAlbumAsync(albumId: string): Promise<void> {
 
   if (isSupabaseConfigured) {
     try {
+      const { data: storageFiles } = await supabase.storage
+        .from(GALLERY_BUCKET)
+        .list(albumId);
+      if (storageFiles && storageFiles.length > 0) {
+        await supabase.storage
+          .from(GALLERY_BUCKET)
+          .remove(storageFiles.map((f) => `${albumId}/${f.name}`));
+      }
       await supabase.from('galeria_fotos').delete().eq('album_id', albumId);
       await supabase.from('galeria_albumes').delete().eq('id', albumId);
     } catch (e) {
@@ -263,11 +272,30 @@ export async function addImagesToAlbumAsync(
 
     try {
       const dataUrl = await compressImage(file, 1080, 0.72);
-      if (!firstDataUrl) firstDataUrl = dataUrl;
       const imgId = `img-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      let storedUrl = dataUrl;
 
-      // Guardar en Supabase si está disponible
+      // Guardar en Supabase Storage (bucket público) y registrar URL en tabla galeria_fotos
       if (isSupabaseConfigured) {
+        try {
+          const blob = await (await fetch(dataUrl)).blob();
+          const filePath = `${albumId}/${imgId}.jpg`;
+          const { error: uploadErr } = await supabase.storage
+            .from(GALLERY_BUCKET)
+            .upload(filePath, blob, { contentType: 'image/jpeg', upsert: true });
+
+          if (!uploadErr) {
+            const { data: pub } = supabase.storage
+              .from(GALLERY_BUCKET)
+              .getPublicUrl(filePath);
+            if (pub?.publicUrl) {
+              storedUrl = pub.publicUrl;
+            }
+          }
+        } catch (storageErr) {
+          console.warn('Respaldo a Base64 (Storage no disponible):', storageErr);
+        }
+
         try {
           const { error } = await supabase
             .from('galeria_fotos')
@@ -275,7 +303,7 @@ export async function addImagesToAlbumAsync(
               id: imgId,
               album_id: albumId,
               nombre: file.name,
-              data_url: dataUrl,
+              data_url: storedUrl,
             });
           if (error) {
             console.warn('Error guardando foto en Supabase:', error);
@@ -285,8 +313,10 @@ export async function addImagesToAlbumAsync(
         }
       }
 
-      // Guardar también en respaldo local si cabe
-      safeSet(imgDataKey(imgId), dataUrl);
+      if (!firstDataUrl) firstDataUrl = storedUrl;
+
+      // Guardar en respaldo local solo si no excede localStorage (las URLs de Storage pesan muy poco)
+      safeSet(imgDataKey(imgId), storedUrl);
       metas.push({ id: imgId, name: file.name, addedAt: Date.now() });
       added++;
     } catch (err) {
@@ -318,6 +348,7 @@ export async function deleteImageAsync(albumId: string, imgId: string): Promise<
 
   if (isSupabaseConfigured) {
     try {
+      await supabase.storage.from(GALLERY_BUCKET).remove([`${albumId}/${imgId}.jpg`]);
       await supabase.from('galeria_fotos').delete().eq('id', imgId);
     } catch (e) {
       console.warn('Error eliminando foto en Supabase:', e);
