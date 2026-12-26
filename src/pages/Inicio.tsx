@@ -14,6 +14,7 @@ import {
   Church,
   ArrowRight,
 } from 'lucide-react';
+import { ALABANZAS_SITE_URL } from '../config/sites';
 import './Inicio.css';
 
 const stats = [
@@ -26,7 +27,7 @@ const quickLinks = [
   { to: '/encargados', icon: <Users />, title: 'Encargados', desc: 'Conoce al equipo detrás del ministerio.' },
   { to: '/programacion', icon: <CalendarDays />, title: 'Programación', desc: 'Revisa el calendario de actividades y turnos.' },
   { to: '/areas/camara', icon: <Video />, title: 'Áreas de Multimedia', desc: 'Cámara, Fotos y Luces, Transmisión y Proyección.' },
-  { to: '/alabanzas', icon: <Music />, title: 'Alabanzas', desc: 'Banco de letras y notas para proyección.' },
+  { to: ALABANZAS_SITE_URL, icon: <Music />, title: 'Alabanzas', desc: 'Libro de alabanzas, YouTube y exportación para ProPresenter 7.', external: true },
   { to: '/consejos', icon: <Lightbulb />, title: 'Consejos', desc: 'Tips técnicos y espirituales para el servicio.' },
 ];
 
@@ -80,14 +81,23 @@ const Inicio: React.FC = () => {
         <h2 className="section-title">¿Qué deseas <span>explorar</span>?</h2>
         <p className="section-subtitle">Accede rápidamente a cada módulo del ministerio.</p>
         <div className="card-grid">
-          {quickLinks.map(link => (
-            <Link to={link.to} key={link.to} className="card quick-card">
-              <div className="card-icon">{link.icon}</div>
-              <h3>{link.title}</h3>
-              <p>{link.desc}</p>
-              <span className="card-arrow"><ArrowRight size={18} /></span>
-            </Link>
-          ))}
+          {quickLinks.map(link =>
+            'external' in link && link.external ? (
+              <a href={link.to} key={link.to} className="card quick-card">
+                <div className="card-icon">{link.icon}</div>
+                <h3>{link.title}</h3>
+                <p>{link.desc}</p>
+                <span className="card-arrow"><ArrowRight size={18} /></span>
+              </a>
+            ) : (
+              <Link to={link.to} key={link.to} className="card quick-card">
+                <div className="card-icon">{link.icon}</div>
+                <h3>{link.title}</h3>
+                <p>{link.desc}</p>
+                <span className="card-arrow"><ArrowRight size={18} /></span>
+              </Link>
+            )
+          )}
         </div>
       </section>
 
