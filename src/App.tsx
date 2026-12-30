@@ -9,6 +9,7 @@ import ScrollToTop from './components/ScrollToTop';
 const Inicio = lazy(() => import('./pages/Inicio'));
 const EncargadosMultimedia = lazy(() => import('./pages/EncargadosMultimedia'));
 const ProgramacionMultimedia = lazy(() => import('./pages/ProgramacionMultimedia'));
+const GaleriaServicios = lazy(() => import('./pages/GaleriaServicios'));
 const Camara = lazy(() => import('./pages/areas/Camara'));
 const FotosYLuces = lazy(() => import('./pages/areas/FotosYLuces'));
 const Transmision = lazy(() => import('./pages/areas/Transmision'));
@@ -47,6 +48,7 @@ function App() {
               <Route path="/" element={<Inicio />} />
               <Route path="/encargados" element={<EncargadosMultimedia />} />
               <Route path="/programacion" element={<ProgramacionMultimedia />} />
+              <Route path="/galeria" element={<GaleriaServicios />} />
 
               {/* Áreas individuales */}
               <Route path="/areas" element={<Navigate to="/areas/camara" replace />} />

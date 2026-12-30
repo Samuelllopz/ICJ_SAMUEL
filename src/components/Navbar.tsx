@@ -80,6 +80,10 @@ const Navbar: React.FC = () => {
               Programación
             </NavLink>
 
+            <NavLink to="/galeria" onClick={handleNavClick} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+              Galería
+            </NavLink>
+
             {/* Áreas Dropdown */}
             <div className="nav-dropdown" ref={dropdownRef}>
               <button
