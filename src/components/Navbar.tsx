@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Clapperboard, ChevronDown, Star, User, Sun, Moon } from 'lucide-react';
+import { ChevronDown, Star, User, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { areasList } from './AreaSubNav';
@@ -60,7 +60,11 @@ const Navbar: React.FC = () => {
             onClick={() => { navigate('/'); handleNavClick(); }}
             type="button"
           >
-            <Clapperboard size={22} className="brand-icon" style={{ color: 'var(--accent)' }} />
+            <img
+              src="/logo-icj-media.jpg"
+              alt="ICJ Media Josué Santa Ana TV"
+              className="brand-logo-img"
+            />
             <span className="brand-text">
               ICJ <span className="brand-accent">Multimedia</span>
             </span>

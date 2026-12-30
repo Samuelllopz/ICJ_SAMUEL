@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Clapperboard,
   Users,
   CalendarDays,
   Video,
@@ -59,8 +58,12 @@ const Inicio: React.FC = () => {
           </div>
         </div>
         <div className="hero-visual">
-          <div className="hero-badge-big" style={{ color: 'var(--accent)' }}>
-            <Clapperboard size={136} strokeWidth={1.4} />
+          <div className="hero-logo-frame">
+            <img
+              src="/logo-icj-media.jpg"
+              alt="Logo oficial ICJ Media - Josué Santa Ana TV"
+              className="hero-logo-img"
+            />
           </div>
         </div>
       </section>
