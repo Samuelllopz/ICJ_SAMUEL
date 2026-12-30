@@ -5,6 +5,7 @@ import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import InstallAppBanner from './components/InstallAppBanner';
 
 const Inicio = lazy(() => import('./pages/Inicio'));
 const EncargadosMultimedia = lazy(() => import('./pages/EncargadosMultimedia'));
@@ -72,6 +73,7 @@ function App() {
             </Routes>
           </Suspense>
           <Footer />
+          <InstallAppBanner appName="ICJ Multimedia" />
         </BrowserRouter>
       </AuthProvider>
     </ThemeProvider>
